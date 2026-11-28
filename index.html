@@ -4,38 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mekonger Apps — Support &amp; Legal Hub</title>
-  <style>
-    :root { --bg: #09111e; --card: #111d30; --border: #253550; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --blue: #2563eb; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 48px 20px; }
-    .wrap { max-width: 760px; margin: 0 auto; }
-    h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
-    .sub { color: var(--muted); margin-bottom: 32px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 18px; }
-    .card h2 { font-size: 1.25rem; margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; }
-    a.btn { display: inline-block; padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; text-decoration: none; color: #fff; background: var(--blue); }
-    a.btn.sec { background: #18263d; color: var(--accent); border: 1px solid var(--border); }
-    footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
-  </style>
+  <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <h1>Mekonger Apps</h1>
-    <p class="sub">Official support, privacy policy, and terms of use for our iOS &amp; iPadOS applications.</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Mekonger Apps</a>
+      <nav class="nav-links">
+        <a href="/move-in-inspector/">Move-In Inspector</a>
+        <a href="mailto:m3kong.dev@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    <div class="card">
-      <h2>Tenant Move-In Inspector</h2>
-      <p>Protect your security deposit with tamper-proof SHA-256 watermarked move-in photos, standardized US/UK room checklists, landlord alteration requests, and sealed legal PDFs.</p>
-      <div class="links">
-        <a class="btn" href="/move-in-inspector/">Support &amp; FAQ</a>
-        <a class="btn sec" href="/move-in-inspector/privacy.html">Privacy Policy</a>
-        <a class="btn sec" href="/move-in-inspector/terms.html">Terms of Use</a>
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Developer Support &amp; Legal Center</span>
+      <h1>Applications Built for Trust &amp; Clarity</h1>
+      <p class="lead">Official support documentation, interactive guides, privacy policies, and terms of use for Mekonger iOS &amp; iPadOS applications.</p>
+    </section>
+
+    <div class="section-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+      <div style="display:flex; align-items:center; gap:16px; flex:1 1 320px;">
+        <img src="/move-in-inspector/assets/app_icon.png" alt="Tenant Move-In Inspector" style="width:64px; height:64px; border-radius:16px; border:1px solid var(--border);" />
+        <div>
+          <h2 style="margin-bottom:4px;">Tenant Move-In Inspector</h2>
+          <p style="margin-bottom:0; color:var(--text-muted); font-size:0.92rem;">Tamper-proof move-in inspections, SHA-256 photo evidence, alteration consent requests, and sealed legal PDFs.</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a class="btn-primary" href="/move-in-inspector/">Support &amp; Q&amp;A</a>
+        <a class="pill-btn" style="text-decoration:none;" href="/move-in-inspector/privacy.html">Privacy</a>
+        <a class="pill-btn" style="text-decoration:none;" href="/move-in-inspector/terms.html">Terms</a>
       </div>
     </div>
+  </main>
 
-    <footer>&copy; 2026 Mekonger. All rights reserved.</footer>
-  </div>
+  <footer>&copy; 2026 Mekonger. Support: <a href="mailto:m3kong.dev@gmail.com">m3kong.dev@gmail.com</a></footer>
 </body>
 </html>

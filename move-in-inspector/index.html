@@ -3,64 +3,285 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tenant Move-In Inspector — Support &amp; FAQ</title>
-  <style>
-    :root { --bg: #09111e; --card: #111d30; --border: #253550; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --blue: #2563eb; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; padding: 40px 20px; }
-    .wrap { max-width: 780px; margin: 0 auto; }
-    .nav { display: flex; gap: 16px; margin-bottom: 28px; font-size: 0.9rem; }
-    .nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
-    .lead { color: var(--muted); margin-bottom: 28px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 16px; }
-    h2 { font-size: 1.1rem; margin-bottom: 8px; color: #fff; }
-    p, li { color: var(--muted); font-size: 0.95rem; }
-    ul { padding-left: 20px; margin-top: 8px; }
-    li { margin-bottom: 6px; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #132c52; border: 1px solid #3878d2; color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.6px; margin-bottom: 12px; }
-    footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
-  </style>
+  <title>Support &amp; Help Center — Tenant Move-In Inspector</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="nav">
-      <a href="/">All Apps</a>
-      <a href="/move-in-inspector/">Support</a>
-      <a href="/move-in-inspector/privacy.html">Privacy Policy</a>
-      <a href="/move-in-inspector/terms.html">Terms of Use</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/move-in-inspector/assets/app_icon.png" alt="App Icon" />
+        <span>Move-In Inspector</span>
+      </a>
+      <nav class="nav-links">
+        <a class="active" href="/move-in-inspector/">Support &amp; Q&amp;A</a>
+        <a href="/move-in-inspector/privacy.html">Privacy Policy</a>
+        <a href="/move-in-inspector/terms.html">Terms of Use</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Support &amp; Knowledge Base</span>
+      <h1>How Can We Help?</h1>
+      <p class="lead">Step-by-step guides, cryptographic verification details, iCloud backup recovery, and billing answers for Tenant Move-In Inspector.</p>
+    </section>
+
+    <div class="controls">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="faq-search" type="search" placeholder="Search questions (e.g. iCloud, SHA-256, sealed PDF, Gmail, restore)..." aria-label="Search FAQ" />
+      </div>
+      <div class="filter-pills" id="filter-pills">
+        <button class="pill-btn active" data-cat="all">All</button>
+        <button class="pill-btn" data-cat="start">Getting Started</button>
+        <button class="pill-btn" data-cat="camera">Camera &amp; SHA-256</button>
+        <button class="pill-btn" data-cat="pdf">PDF &amp; Sealing</button>
+        <button class="pill-btn" data-cat="icloud">iCloud Sync</button>
+        <button class="pill-btn" data-cat="alteration">Alterations</button>
+        <button class="pill-btn" data-cat="billing">Billing</button>
+      </div>
     </div>
 
-    <span class="badge">SUPPORT &amp; HELP CENTER</span>
-    <h1>Tenant Move-In Inspector</h1>
-    <p class="lead">100% private, local-first move-in evidence vault with indelible SHA-256 watermarks, sealed legal PDFs, and iCloud Drive backup.</p>
+    <div class="faq-list" id="faq-list">
 
-    <div class="card">
-      <h2>How do I restore my inspections after reinstalling or switching iPhones?</h2>
-      <p>Make sure you are signed into the same Apple ID with <strong>iCloud Drive</strong> enabled in iOS Settings. Open the app and tap <strong>Restore iCloud</strong> on the home screen. All backed-up properties, original watermarked photos, signature strokes, and sealed PDFs will download and automatically verify their SHA-256 checksums.</p>
+      <!-- Q1 -->
+      <details class="faq-item" data-cat="start" open>
+        <summary>
+          <span class="faq-q-left"><span class="faq-tag">Getting Started</span>How do I start a new move-in inspection in under a minute?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <div class="faq-split">
+            <div>
+              <p>No account creation or login is required. Everything starts directly on your device:</p>
+              <ol>
+                <li>Enter the <strong>Property Address</strong> and select your <strong>Lease Handover Date</strong>.</li>
+                <li>Enter your <strong>Full Legal Name</strong> and <strong>Email Address</strong> (used to CC you on the official PDF delivery email).</li>
+                <li>Optionally add your <strong>Landlord / Letting Agent Name &amp; Email</strong> now, or add it later before sending the final PDF.</li>
+                <li>Tap <strong>Start Move-In Inspection</strong> to generate standardized US/UK rooms and utility meters.</li>
+              </ol>
+            </div>
+            <img class="faq-shot" src="/move-in-inspector/assets/screen_01_setup.jpg" alt="Property Setup Screen" loading="lazy" />
+          </div>
+        </div>
+      </details>
+
+      <!-- Q2 -->
+      <details class="faq-item" data-cat="start">
+        <summary>
+          <span class="faq-q-left"><span class="faq-tag">Checklist</span>How do room ratings, notes, and photo inspections work?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <div class="faq-split">
+            <div>
+              <p>Each room includes standardized inspection items (doors, locks, smoke/CO alarms, walls, flooring, appliances, fixtures):</p>
+              <ul>
+                <li>Tap a condition chip: <strong>Good</strong>, <strong>Minor Wear</strong>, <strong>Damaged</strong>, <strong>Dirty</strong>, or <strong>Missing</strong>.</li>
+                <li>Add concise pre-existing defect notes (e.g., <em>"Light scuff near radiator"</em>).</li>
+                <li>Tap <strong>Photo</strong> to attach up to <strong>5 forensic photos per item</strong> (up to <strong>80 photos per property</strong>).</li>
+                <li>Tap any attached photo thumbnail anytime to inspect the full-resolution image, timestamp, and <code>SHA-256</code> hash.</li>
+              </ul>
+            </div>
+            <img class="faq-shot" src="/move-in-inspector/assets/screen_02_checklist.jpg" alt="Room Checklist Screen" loading="lazy" />
+          </div>
+        </div>
+      </details>
+
+      <!-- Q3 -->
+      <details class="faq-item" data-cat="camera">
+        <summary>
+          <span class="faq-q-left"><span class="faq-tag">Camera &amp; SHA-256</span>How does the tamper-proof watermark and SHA-256 hash protect my evidence?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <div class="faq-split">
+            <div>
+              <p>Every photo captured inside the app passes through an on-device forensic pipeline:</p>
+              <ul>
+                <li><strong>Indelible Pixel Watermark:</strong> The property address, room, item name, UTC + local timestamp, and optional GPS coordinates are burned directly into the JPEG pixels.</li>
+                <li><strong>Cryptographic SHA-256 Checksum:</strong> A unique 64-character SHA-256 fingerprint of the final JPEG bytes is computed and embedded in both the database and the PDF manifest.</li>
+                <li><strong>Tamper Detection:</strong> If even a single byte of the photo is altered later, the SHA-256 checksum will no longer match.</li>
+              </ul>
+            </div>
+            <img class="faq-shot" src="/move-in-inspector/assets/screen_03_camera.jpg" alt="Forensic Evidence Camera" loading="lazy" />
+          </div>
+        </div>
+      </details>
+
+      <!-- Q4 -->
+      <details class="faq-item" data-cat="camera">
+        <summary>
+          <span class="faq-q-left"><span class="faq-tag">Offline Mode</span>What happens if I inspect a basement or apartment with no Wi-Fi or cellular signal?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p>The app works 100% offline. When no network is available, the camera automatically switches to <strong>Offline Monotonic Clock Fallback</strong> using the device's hardware continuous uptime (<code>mach_continuous_time</code>).</p>
+          <p>As soon as your iPhone reconnects to the internet (without rebooting), the app reconciles the offline captures against an authoritative NTP server and updates the status flag to <code>TIMESTAMP_RECONCILED_MONOTONIC</code>.</p>
+        </div>
+      </details>
+
+      <!-- Q5 -->
+      <details class="faq-item" data-cat="pdf">
+        <summary>
+          <span class="faq-q-left"><span class="faq-tag">PDF &amp; Sealing</span>How do I sign, seal, and send the official PDF report?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <div class="faq-split">
+            <div>
+              <ol>
+                <li>Tap <strong>Review PDF &amp; Sign Off</strong> at the bottom of the checklist.</li>
+                <li>Sign in the <strong>Tenant Digital Signature</strong> box using your finger or Apple Pencil. Use <strong>Undo</strong> or <strong>Clear</strong> if you want to re-sign.</li>
+                <li>Enter your landlord's email and tap <strong>Send Official Legal PDF to Landlord</strong> (or <strong>Seal &amp; Lock Report</strong>).</li>
+                <li>The app seals the PDF permanently (no re-rendering on future opens) and preserves your exact signature strokes and SHA-256 digest.</li>
+              </ol>
+            </div>
+            <img class="faq-shot" src="/move-in-inspector/assets/screen_04_pdf.jpg" alt="PDF Preview & Sign-Off Screen" loading="lazy" />
+          </div>
+        </div>
+      </details>
+
+      <!-- Q6 -->
+      <details class="faq-item" data-cat="pdf">
+        <summary>
+          <span class="faq-q-left"><span class="faq-tag">Sealing</span>Why is my inspection locked as "Sealed &amp; Read-Only" and what happens if I tap Edit?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p>Once a report is sealed or sent to your landlord, it is locked to guarantee that reopening the app months later loads the <strong>exact same PDF bytes and SHA-256 hash</strong> that you originally sent.</p>
+          <p>If you tap <strong>Edit</strong> and confirm the warning, the app increments the revision number (e.g., <code>v1 → v2</code>) and unlocks editing. Note that any previously emailed PDF will have a different SHA-256 from the new revision, so you should resend the new revision to your landlord.</p>
+        </div>
+      </details>
+
+      <!-- Q7 -->
+      <details class="faq-item" data-cat="pdf">
+        <summary>
+          <span class="faq-q-left"><span class="faq-tag">Email</span>How do I send the PDF if I use Gmail, Outlook, or Spark instead of Apple Mail?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p>Apple only allows direct in-app email composition when an account is signed into Apple's built-in <strong>Mail</strong> app. If you use Gmail or Outlook without Apple Mail configured:</p>
+          <ul>
+            <li>The app automatically <strong>copies the landlord's email address to your clipboard</strong>.</li>
+            <li>It opens the native iOS Share Sheet with the <strong>PDF attached</strong> and the <strong>Subject &amp; Legal Email Template pre-filled</strong>.</li>
+            <li>Simply pick Gmail or Outlook, paste the landlord's email into <strong>To:</strong>, and tap Send.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Q8 -->
+      <details class="faq-item" data-cat="icloud">
+        <summary>
+          <span class="faq-q-left"><span class="faq-tag">iCloud Sync</span>How do I back up and restore inspections if I delete the app or change phones?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p>Your inspections, original watermarked JPEGs, signature strokes, and sealed PDFs are backed up bit-for-bit inside your own private <strong>iCloud Drive</strong> container (<code>iCloud.com.tenantinspector.app</code>).</p>
+          <ol>
+            <li>Ensure you are signed into the same Apple ID and <strong>iCloud Drive</strong> is enabled in iOS <em>Settings &gt; [Your Name] &gt; iCloud</em>.</li>
+            <li>After reinstalling, open the app and tap <strong>Restore iCloud</strong> under <em>Saved Inspections</em>.</li>
+            <li>The app downloads every original file without re-compression and verifies every photo against its stored <code>SHA-256</code> checksum.</li>
+          </ol>
+        </div>
+      </details>
+
+      <!-- Q9 -->
+      <details class="faq-item" data-cat="icloud">
+        <summary>
+          <span class="faq-q-left"><span class="faq-tag">Verification</span>How does "Verify SHA-256" work?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p>On the <strong>PDF Preview &amp; Sign-Off</strong> screen, tap <strong>Verify SHA-256</strong> inside the <em>Private iCloud Evidence Vault</em> card. The app reads every original photo file on disk, recomputes its SHA-256 hash, and confirms that all files match their original capture checksums with zero tampering.</p>
+        </div>
+      </details>
+
+      <!-- Q10 -->
+      <details class="faq-item" data-cat="alteration">
+        <summary>
+          <span class="faq-q-left"><span class="faq-tag">Alterations</span>How do I request landlord permission for repairs or home modifications during my lease?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p>Even after your move-in inspection is sealed, you can document mid-tenancy modification requests (e.g., mounting a TV, installing AC, painting, changing locks):</p>
+          <ol>
+            <li>Open your property and tap the <strong>Wrench &amp; Screwdriver</strong> icon in the top-right toolbar.</li>
+            <li>Tap <strong>+ New Request</strong>, choose the category and room, describe the work, and select your <strong>Reinstatement Policy</strong> (restore to original vs. keep improvement).</li>
+            <li>Capture <strong>Before Photos</strong> (stamped with SHA-256), sign, and send the formal <em>Alteration &amp; Consent Request PDF</em> to your landlord.</li>
+            <li>Once your landlord replies in writing, update the status to <strong>Approved</strong> with their approval note for move-out protection.</li>
+          </ol>
+        </div>
+      </details>
+
+      <!-- Q11 -->
+      <details class="faq-item" data-cat="billing">
+        <summary>
+          <span class="faq-q-left"><span class="faq-tag">Billing</span>What is the difference between Lifetime Protection and Monthly Protection?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <ul>
+            <li><strong>Lifetime Deposit Protection (One-Time Purchase):</strong> Pay once to permanently unlock un-watermarked legal PDF exports, alteration consent PDFs, iCloud evidence backup, and unlimited properties.</li>
+            <li><strong>Monthly Protection (Auto-Renewable Subscription):</strong> Lower monthly cost while active; includes all the same features and can be cancelled anytime in iOS <em>Settings &gt; Apple ID &gt; Subscriptions</em>.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Q12 -->
+      <details class="faq-item" data-cat="billing">
+        <summary>
+          <span class="faq-q-left"><span class="faq-tag">Billing</span>How do I restore my purchase on a new device or request a refund?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p><strong>Restore Purchase:</strong> Open the upgrade screen and tap <strong>Restore Purchases</strong> while signed into the same Apple ID.</p>
+          <p><strong>Refunds:</strong> All payments are processed directly by Apple. To request a refund, visit <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a> and sign in with your Apple ID.</p>
+        </div>
+      </details>
+
     </div>
 
-    <div class="card">
-      <h2>Why is my sealed inspection read-only?</h2>
-      <p>Once a report is signed and sealed (or sent to your landlord), it is locked to protect its cryptographic SHA-256 integrity. If you need to make changes, tap <strong>Edit</strong> and confirm the legal warning to create a new revision.</p>
+    <div class="contact-banner">
+      <div>
+        <h2 style="font-size:1.2rem; margin-bottom:4px;">Still need help?</h2>
+        <p style="color:var(--text-muted); font-size:0.93rem;">Send us your device model, iOS version, and a brief description. We typically reply within 24 hours.</p>
+      </div>
+      <a class="btn-primary" href="mailto:m3kong.dev@gmail.com?subject=Support%20Request%20-%20Tenant%20Move-In%20Inspector">Email m3kong.dev@gmail.com</a>
     </div>
+  </main>
 
-    <div class="card">
-      <h2>How do I send the PDF if I use Gmail or Outlook instead of Apple Mail?</h2>
-      <p>When Apple Mail is not configured on your device, tapping <strong>Send Official Legal PDF to Landlord</strong> automatically copies the landlord's email to your clipboard and opens the iOS Share Sheet with the PDF and email template pre-filled.</p>
-    </div>
+  <footer>
+    &copy; 2026 Mekonger • <a href="/move-in-inspector/privacy.html">Privacy Policy</a> • <a href="/move-in-inspector/terms.html">Terms of Use</a> • Contact: <a href="mailto:m3kong.dev@gmail.com">m3kong.dev@gmail.com</a>
+  </footer>
 
-    <div class="card">
-      <h2>How do I restore my Lifetime or Monthly purchase?</h2>
-      <p>Tap <strong>Restore Purchases</strong> at the bottom of the upgrade screen. Your StoreKit 2 entitlement is verified directly with Apple.</p>
-    </div>
+  <script>
+    const searchInput = document.getElementById("faq-search");
+    const pills = document.querySelectorAll("#filter-pills .pill-btn");
+    const items = document.querySelectorAll("#faq-list .faq-item");
+    let currentCat = "all";
 
-    <div class="card">
-      <h2>Contact Support</h2>
-      <p>Need help with a report, iCloud restore, or billing? Reach us anytime via email at <a href="mailto:kaydenle.dev@gmail.com" style="color:#38bdf8;">kaydenle.dev@gmail.com</a>.</p>
-    </div>
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      items.forEach((item) => {
+        const catMatch = currentCat === "all" || item.dataset.cat === currentCat;
+        const textMatch = !q || item.textContent.toLowerCase().includes(q);
+        item.style.display = catMatch && textMatch ? "" : "none";
+      });
+    }
 
-    <footer>&copy; 2026 Mekonger. Tenant Move-In Inspector is a documentation tool and does not constitute formal legal advice.</footer>
-  </div>
+    pills.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pills.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+  </script>
 </body>
 </html>

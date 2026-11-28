@@ -4,61 +4,125 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Tenant Move-In Inspector</title>
-  <style>
-    :root { --bg: #09111e; --card: #111d30; --border: #253550; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; padding: 40px 20px; }
-    .wrap { max-width: 780px; margin: 0 auto; }
-    .nav { display: flex; gap: 16px; margin-bottom: 28px; font-size: 0.9rem; }
-    .nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    h1 { font-size: 1.9rem; font-weight: 800; margin-bottom: 6px; }
-    .date { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 16px; }
-    h2 { font-size: 1.08rem; margin-bottom: 8px; color: #fff; }
-    p, li { color: var(--muted); font-size: 0.95rem; }
-    ul { padding-left: 20px; margin-top: 8px; }
-    li { margin-bottom: 6px; }
-  </style>
+  <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="nav">
-      <a href="/move-in-inspector/">Support</a>
-      <a href="/move-in-inspector/privacy.html">Privacy Policy</a>
-      <a href="/move-in-inspector/terms.html">Terms of Use</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/move-in-inspector/assets/app_icon.png" alt="App Icon" />
+        <span>Move-In Inspector</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/move-in-inspector/">Support &amp; Q&amp;A</a>
+        <a class="active" href="/move-in-inspector/privacy.html">Privacy Policy</a>
+        <a href="/move-in-inspector/terms.html">Terms of Use</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Legal &amp; Data Protection</span>
+      <h1>Privacy Policy</h1>
+      <p class="lead">Tenant Move-In Inspector is engineered with a zero-backend, local-first architecture. Your inspection records, photos, and signatures belong exclusively to you.</p>
+      <div class="legal-meta">
+        <span><strong>Effective Date:</strong> November 28, 2026</span>
+        <span><strong>Developer:</strong> Mekonger</span>
+        <span><strong>Contact:</strong> <a href="mailto:m3kong.dev@gmail.com">m3kong.dev@gmail.com</a></span>
+      </div>
+    </section>
+
+    <div class="toc">
+      <h2>Table of Contents</h2>
+      <ol>
+        <li><a href="#s1">Overview &amp; Zero-Server Architecture</a></li>
+        <li><a href="#s2">Information You Create &amp; Store</a></li>
+        <li><a href="#s3">Private iCloud Drive &amp; CloudKit Storage</a></li>
+        <li><a href="#s4">Device Permissions</a></li>
+        <li><a href="#s5">In-App Purchases (StoreKit 2)</a></li>
+        <li><a href="#s6">Email Delivery &amp; Third-Party Apps</a></li>
+        <li><a href="#s7">Data Retention &amp; Your Deletion Rights</a></li>
+        <li><a href="#s8">GDPR, UK GDPR &amp; CCPA/CPRA Notice</a></li>
+        <li><a href="#s9">Children's Privacy</a></li>
+        <li><a href="#s10">Changes &amp; Contact</a></li>
+      </ol>
     </div>
 
-    <h1>Privacy Policy</h1>
-    <p class="date">Effective Date: November 28, 2026 • App: Tenant Move-In Inspector</p>
-
-    <div class="card">
-      <h2>1. Zero-Backend, Local-First Architecture</h2>
-      <p>Tenant Move-In Inspector does not operate any external servers, user accounts, or third-party analytics/tracking SDKs. All property details, inspection notes, utility meter readings, digital signatures, photos, and PDF reports remain strictly on your device inside the encrypted iOS App Sandbox.</p>
+    <div class="section-card" id="s1">
+      <h2>1. Overview &amp; Zero-Server Architecture</h2>
+      <p>Mekonger ("we", "our", or "us") respects your privacy. Tenant Move-In Inspector ("the App") operates entirely on your iOS or iPadOS device without developer-hosted servers, user accounts, advertising SDKs, or third-party behavioral analytics.</p>
+      <p>We do <strong>not</strong> sell, rent, trade, or share your personal data with third parties, and we have <strong>no technical access</strong> to the property records, photographs, signatures, or PDFs you create in the App.</p>
     </div>
 
-    <div class="card">
-      <h2>2. Private iCloud Backup</h2>
-      <p>If iCloud / iCloud Drive is enabled on your Apple ID, the app backs up your inspection manifests, original watermarked photographs, signatures, and sealed PDFs to your own private Apple iCloud container (<code>iCloud.com.tenantinspector.app</code>). Only you can access this data through your Apple ID; the developer has zero access to your iCloud files.</p>
+    <div class="section-card" id="s2">
+      <h2>2. Information You Create &amp; Store</h2>
+      <p>All data entered into the App is stored locally inside the encrypted iOS App Sandbox (protected by iOS File Protection) and, if enabled on your device, your private Apple iCloud account:</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Category</th><th>Examples</th><th>Purpose &amp; Storage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Property &amp; Party Info</td><td>Property address, handover date, tenant/landlord names &amp; emails</td><td>Populate PDF condition reports &amp; email drafts (On-device + Private iCloud)</td></tr>
+          <tr><td>Inspection Records</td><td>Room ratings, defect notes, utility meter readings, alteration requests</td><td>Generate move-in &amp; modification evidence reports (On-device + Private iCloud)</td></tr>
+          <tr><td>Photographs &amp; Signatures</td><td>Watermarked JPEGs, SHA-256 checksums, drawn signature PNG/strokes</td><td>Embed verifiable visual evidence into PDFs (On-device + Private iCloud)</td></tr>
+          <tr><td>Technical Diagnostics</td><td>System boot uptime &amp; file timestamps</td><td>Offline monotonic clock fallback &amp; timestamp reconciliation (On-device only)</td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <div class="card">
-      <h2>3. Device Permissions</h2>
+    <div class="section-card" id="s3">
+      <h2>3. Private iCloud Drive &amp; CloudKit Storage</h2>
+      <p>If you are signed into an Apple ID with iCloud / iCloud Drive enabled, the App backs up your inspection manifests, original watermarked photos, signatures, and sealed PDFs to your private Apple iCloud container (<code>iCloud.com.tenantinspector.app</code>). This data is encrypted and governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. We cannot read, decrypt, or access your iCloud container.</p>
+    </div>
+
+    <div class="section-card" id="s4">
+      <h2>4. Device Permissions</h2>
       <ul>
-        <li><strong>Camera:</strong> Used solely to capture move-in, utility meter, and alteration evidence photographs.</li>
-        <li><strong>Location (Optional, While In Use):</strong> Used only if granted to stamp approximate coordinates onto evidence photos for property presence verification.</li>
-        <li><strong>Photo Library (Optional):</strong> Used when you choose existing photos for alteration requests or save copies of evidence.</li>
+        <li><strong>Camera (<code>NSCameraUsageDescription</code>):</strong> Requested solely to capture move-in, utility meter, and alteration photographs.</li>
+        <li><strong>Location While In Use (<code>NSLocationWhenInUseUsageDescription</code> — Optional):</strong> If granted, approximate GPS coordinates are stamped onto evidence photos to corroborate property presence. You may deny this permission and still use all core features.</li>
+        <li><strong>Photo Library (<code>NSPhotoLibraryAddUsageDescription</code> — Optional):</strong> Used only when you choose to import an existing image for an alteration request or save a copy of evidence.</li>
       </ul>
     </div>
 
-    <div class="card">
-      <h2>4. In-App Purchases</h2>
-      <p>All purchases and subscriptions are processed directly by Apple via StoreKit 2. We do not collect or store payment card information.</p>
+    <div class="section-card" id="s5">
+      <h2>5. In-App Purchases (StoreKit 2)</h2>
+      <p>All one-time purchases and auto-renewable subscriptions are processed directly by Apple via StoreKit 2. We do not collect, process, or store credit card numbers, billing addresses, or Apple ID credentials. Purchase entitlements are verified cryptographically on-device.</p>
     </div>
 
-    <div class="card">
-      <h2>5. Contact</h2>
-      <p>If you have any privacy questions, contact <a href="mailto:kaydenle.dev@gmail.com" style="color:#38bdf8;">kaydenle.dev@gmail.com</a>.</p>
+    <div class="section-card" id="s6">
+      <h2>6. Email Delivery &amp; Third-Party Apps</h2>
+      <p>When you export and send a PDF report via Apple Mail, Gmail, Outlook, or the iOS Share Sheet, the email content and PDF attachment are transmitted through the email provider you select, subject to that provider's privacy policy.</p>
     </div>
-  </div>
+
+    <div class="section-card" id="s7">
+      <h2>7. Data Retention &amp; Your Deletion Rights</h2>
+      <p>Because we do not store your data on our servers, you retain 100% control over retention and deletion:</p>
+      <ul>
+        <li><strong>Local Data:</strong> Delete individual inspections or photos inside the App, or uninstall the App to erase all local sandbox data.</li>
+        <li><strong>iCloud Backup Data:</strong> Remove backed-up App data anytime via iOS <em>Settings &gt; [Your Name] &gt; iCloud &gt; Manage Account Storage &gt; Move-In Inspector &gt; Delete Data from iCloud</em>.</li>
+      </ul>
+    </div>
+
+    <div class="section-card" id="s8">
+      <h2>8. GDPR, UK GDPR &amp; CCPA/CPRA Notice</h2>
+      <p>For users in the EEA, United Kingdom, and California: we do not collect personal data on developer servers, do not engage in automated profiling, and do not "sell" or "share" personal information as defined under the CCPA/CPRA. You may exercise access, correction, portability (PDF export), and deletion rights directly within the App and your Apple iCloud settings.</p>
+    </div>
+
+    <div class="section-card" id="s9">
+      <h2>9. Children's Privacy</h2>
+      <p>The App is intended for adults entering residential or commercial tenancy agreements and is not directed to children under 13 (or 16 in the EEA/UK). We do not knowingly collect personal data from children.</p>
+    </div>
+
+    <div class="section-card" id="s10">
+      <h2>10. Changes &amp; Contact</h2>
+      <p>We may update this Privacy Policy from time to time to reflect app updates or legal requirements. Any changes will be posted on this page with an updated effective date.</p>
+      <p>For privacy inquiries, contact <a href="mailto:m3kong.dev@gmail.com">m3kong.dev@gmail.com</a>.</p>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Mekonger • <a href="/move-in-inspector/">Support &amp; Q&amp;A</a> • <a href="/move-in-inspector/terms.html">Terms of Use</a> • Contact: <a href="mailto:m3kong.dev@gmail.com">m3kong.dev@gmail.com</a>
+  </footer>
 </body>
 </html>
