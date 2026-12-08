@@ -27,7 +27,7 @@
       <h1>Privacy Policy</h1>
       <p class="lead">Tenant Move-In Inspector is engineered with a zero-backend, local-first architecture. Your inspection records, photos, and signatures belong exclusively to you.</p>
       <div class="legal-meta">
-        <span><strong>Effective Date:</strong> November 28, 2026</span>
+        <span><strong>Effective Date:</strong> December 8, 2026</span>
         <span><strong>Developer:</strong> Mekonger</span>
         <span><strong>Contact:</strong> <a href="mailto:m3kong.dev@gmail.com">m3kong.dev@gmail.com</a></span>
       </div>
@@ -38,9 +38,9 @@
       <ol>
         <li><a href="#s1">Overview &amp; Zero-Server Architecture</a></li>
         <li><a href="#s2">Information You Create &amp; Store</a></li>
-        <li><a href="#s3">Private iCloud Drive &amp; CloudKit Storage</a></li>
-        <li><a href="#s4">Device Permissions</a></li>
-        <li><a href="#s5">In-App Purchases (StoreKit 2)</a></li>
+        <li><a href="#s3">Private Cloud Storage (Apple iCloud &amp; Google Drive App Data)</a></li>
+        <li><a href="#s4">Device Permissions (iOS &amp; Android)</a></li>
+        <li><a href="#s5">In-App Purchases (App Store &amp; Google Play)</a></li>
         <li><a href="#s6">Email Delivery &amp; Third-Party Apps</a></li>
         <li><a href="#s7">Data Retention &amp; Your Deletion Rights</a></li>
         <li><a href="#s8">GDPR, UK GDPR &amp; CCPA/CPRA Notice</a></li>
@@ -51,62 +51,72 @@
 
     <div class="section-card" id="s1">
       <h2>1. Overview &amp; Zero-Server Architecture</h2>
-      <p>Mekonger ("we", "our", or "us") respects your privacy. Tenant Move-In Inspector ("the App") operates entirely on your iOS or iPadOS device without developer-hosted servers, user accounts, advertising SDKs, or third-party behavioral analytics.</p>
+      <p>Mekonger ("we", "our", or "us") respects your privacy. Tenant Move-In Inspector ("the App") operates on iOS, iPadOS, and Android using a local-first architecture without developer-hosted servers, user accounts, advertising SDKs, or third-party behavioral analytics.</p>
       <p>We do <strong>not</strong> sell, rent, trade, or share your personal data with third parties, and we have <strong>no technical access</strong> to the property records, photographs, signatures, or PDFs you create in the App.</p>
     </div>
 
     <div class="section-card" id="s2">
       <h2>2. Information You Create &amp; Store</h2>
-      <p>All data entered into the App is stored locally inside the encrypted iOS App Sandbox (protected by iOS File Protection) and, if enabled on your device, your private Apple iCloud account:</p>
+      <p>All data entered into the App is stored locally inside your device's private App Sandbox (protected by iOS File Protection or Android app-private storage) and, if enabled by you, your own private cloud storage (Apple iCloud or Google Drive App Data):</p>
       <table class="data-table">
         <thead>
           <tr><th>Category</th><th>Examples</th><th>Purpose &amp; Storage</th></tr>
         </thead>
         <tbody>
-          <tr><td>Property &amp; Party Info</td><td>Property address, handover date, tenant/landlord names &amp; emails</td><td>Populate PDF condition reports &amp; email drafts (On-device + Private iCloud)</td></tr>
-          <tr><td>Inspection Records</td><td>Room ratings, defect notes, utility meter readings, alteration requests</td><td>Generate move-in &amp; modification evidence reports (On-device + Private iCloud)</td></tr>
-          <tr><td>Photographs &amp; Signatures</td><td>Watermarked JPEGs, SHA-256 checksums, drawn signature PNG/strokes</td><td>Embed verifiable visual evidence into PDFs (On-device + Private iCloud)</td></tr>
-          <tr><td>Technical Diagnostics</td><td>System boot uptime &amp; file timestamps</td><td>Offline monotonic clock fallback &amp; timestamp reconciliation (On-device only)</td></tr>
+          <tr><td>Property &amp; Party Info</td><td>Property address, handover date, tenant/landlord names &amp; emails</td><td>Populate PDF condition reports &amp; email drafts (On-device + Optional Private Cloud)</td></tr>
+          <tr><td>Inspection Records</td><td>Room ratings, defect notes, utility meter readings, alteration requests</td><td>Generate move-in &amp; modification evidence reports (On-device + Optional Private Cloud)</td></tr>
+          <tr><td>Photographs &amp; Signatures</td><td>Watermarked JPEGs, SHA-256 checksums, drawn signature PNG/strokes</td><td>Embed verifiable visual evidence into PDFs (On-device + Optional Private Cloud)</td></tr>
+          <tr><td>Technical Diagnostics</td><td>System boot uptime &amp; file timestamps</td><td>Offline monotonic clock fallback &amp; NTP timestamp reconciliation (On-device only)</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="section-card" id="s3">
-      <h2>3. Private iCloud Drive &amp; CloudKit Storage</h2>
-      <p>If you are signed into an Apple ID with iCloud / iCloud Drive enabled, the App backs up your inspection manifests, original watermarked photos, signatures, and sealed PDFs to your private Apple iCloud container (<code>iCloud.com.tenantinspector.app</code>). This data is encrypted and governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. We cannot read, decrypt, or access your iCloud container.</p>
+      <h2>3. Private Cloud Storage (Apple iCloud &amp; Google Drive App Data)</h2>
+      <p><strong>iOS &amp; iPadOS (Apple iCloud):</strong> If you are signed into an Apple ID with iCloud Drive enabled, the App backs up your inspection manifests, original watermarked photos, signatures, and sealed PDFs to your private Apple iCloud container (<code>iCloud.com.tenantinspector.app</code>). This data is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. We cannot read, decrypt, or access your iCloud container.</p>
+      <p><strong>Android (Google Drive App Data Folder):</strong> If you choose to enable cloud backup on Android and sign in with your Google Account, the App requests only the restricted <code>https://www.googleapis.com/auth/drive.appdata</code> scope to store your inspection backups inside your hidden, app-specific <strong>Google Drive App Data folder (<code>appDataFolder</code>)</strong>. The App cannot view, read, modify, or access any other files in your Google Drive. This data is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+      <p><strong>Google API Services User Data Policy (Limited Use):</strong> Tenant Move-In Inspector's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. We never use Google Drive data for advertising, marketing, profiling, data brokerage, or training AI/ML models.</p>
     </div>
 
     <div class="section-card" id="s4">
-      <h2>4. Device Permissions</h2>
+      <h2>4. Device Permissions (iOS &amp; Android)</h2>
       <ul>
-        <li><strong>Camera (<code>NSCameraUsageDescription</code>):</strong> Requested solely to capture move-in, utility meter, and alteration photographs.</li>
-        <li><strong>Location While In Use (<code>NSLocationWhenInUseUsageDescription</code> — Optional):</strong> If granted, approximate GPS coordinates are stamped onto evidence photos to corroborate property presence. You may deny this permission and still use all core features.</li>
-        <li><strong>Photo Library (<code>NSPhotoLibraryAddUsageDescription</code> — Optional):</strong> Used only when you choose to import an existing image for an alteration request or save a copy of evidence.</li>
+        <li><strong>Camera (<code>NSCameraUsageDescription</code> / Android <code>CAMERA</code>):</strong> Requested solely to capture move-in, utility meter, and alteration photographs.</li>
+        <li><strong>Location While In Use (<code>NSLocationWhenInUseUsageDescription</code> / Android <code>ACCESS_FINE_LOCATION</code> &amp; <code>ACCESS_COARSE_LOCATION</code> — Optional):</strong> If granted, approximate GPS coordinates are stamped onto evidence photos to corroborate property presence. No background location tracking is performed, and you may deny this permission and still use all core features.</li>
+        <li><strong>Photo Library / Media Picker (<code>NSPhotoLibraryAddUsageDescription</code> / Android Photo Picker — Optional):</strong> Used only when you explicitly choose to import an existing image for an alteration request or save a copy of evidence.</li>
       </ul>
     </div>
 
     <div class="section-card" id="s5">
-      <h2>5. In-App Purchases (StoreKit 2)</h2>
-      <p>All one-time purchases and auto-renewable subscriptions are processed directly by Apple via StoreKit 2. We do not collect, process, or store credit card numbers, billing addresses, or Apple ID credentials. Purchase entitlements are verified cryptographically on-device.</p>
+      <h2>5. In-App Purchases (App Store &amp; Google Play)</h2>
+      <p>All one-time purchases and auto-renewable subscriptions are processed directly by <strong>Apple</strong> (via StoreKit 2 on iOS/iPadOS) or <strong>Google</strong> (via Google Play Billing on Android). We do not collect, process, or store credit card numbers, billing addresses, or Apple/Google account credentials. Purchase entitlements are verified on-device via the respective store SDK.</p>
     </div>
 
     <div class="section-card" id="s6">
       <h2>6. Email Delivery &amp; Third-Party Apps</h2>
-      <p>When you export and send a PDF report via Apple Mail, Gmail, Outlook, or the iOS Share Sheet, the email content and PDF attachment are transmitted through the email provider you select, subject to that provider's privacy policy.</p>
+      <p>When you export and send a PDF report via Apple Mail, Gmail, Outlook, or your device's native Share Sheet, the email content and PDF attachment are transmitted through the email provider you select, subject to that provider's privacy policy.</p>
     </div>
 
     <div class="section-card" id="s7">
       <h2>7. Data Retention &amp; Your Deletion Rights</h2>
-      <p>Because we do not store your data on our servers, you retain 100% control over retention and deletion:</p>
+      <p>Because we do not store your data on developer servers, you retain 100% control over retention and deletion:</p>
       <ul>
         <li><strong>Local Data:</strong> Delete individual inspections or photos inside the App, or uninstall the App to erase all local sandbox data.</li>
-        <li><strong>iCloud Backup Data:</strong> Remove backed-up App data anytime via iOS <em>Settings &gt; [Your Name] &gt; iCloud &gt; Manage Account Storage &gt; Move-In Inspector &gt; Delete Data from iCloud</em>.</li>
+        <li><strong>iCloud Backup Data (iOS):</strong> Remove backed-up App data anytime via iOS <em>Settings &gt; [Your Name] &gt; iCloud &gt; Manage Account Storage &gt; Move-In Inspector &gt; Delete Data from iCloud</em>.</li>
+        <li><strong>Google Drive App Data (Android):</strong> Delete backed-up data or revoke access anytime via your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Third-Party Connections</a>, or in Google Drive web <em>Settings &gt; Manage Apps &gt; Tenant Move-In Inspector &gt; Options &gt; Delete hidden app data</em>.</li>
       </ul>
     </div>
 
     <div class="section-card" id="s8">
       <h2>8. GDPR, UK GDPR &amp; CCPA/CPRA Notice</h2>
-      <p>For users in the EEA, United Kingdom, and California: we do not collect personal data on developer servers, do not engage in automated profiling, and do not "sell" or "share" personal information as defined under the CCPA/CPRA. You may exercise access, correction, portability (PDF export), and deletion rights directly within the App and your Apple iCloud settings.</p>
+      <p>This section applies to users in the European Economic Area (EEA), the United Kingdom, and California:</p>
+      <ul>
+        <li><strong>Data Controller &amp; Contact:</strong> Mekonger (Developer: Anh Tai LE) acts as the controller solely to the extent local or user-initiated processing occurs via the App. Contact: <a href="mailto:m3kong.dev@gmail.com">m3kong.dev@gmail.com</a>.</li>
+        <li><strong>Lawful Bases (Art. 6 GDPR / UK GDPR):</strong> (a) <em>Performance of a contract</em> (Art. 6(1)(b)) to provide the inspection checklist, PDF generation, and sealing features you request; (b) <em>Consent</em> (Art. 6(1)(a)) for optional GPS location stamping and optional cloud backup (iCloud / Google Drive); and (c) <em>Legitimate interest</em> (Art. 6(1)(f)) for offline monotonic clock / NTP timestamp integrity checks.</li>
+        <li><strong>Your Rights:</strong> Under GDPR/UK GDPR, you have the right to access, rectify, erase, restrict, or port your data (via PDF export and device/cloud deletion controls), and to withdraw consent at any time via device permissions or cloud account settings. Under CCPA/CPRA, we do not "sell" or "share" personal information and do not engage in automated profiling.</li>
+        <li><strong>International Data Transfers:</strong> Because we operate no servers, we do not transfer your data across borders. If you enable Apple iCloud or Google Drive backup, storage and any cross-border transfers are governed by Apple or Google under their respective GDPR transfer mechanisms (such as Standard Contractual Clauses).</li>
+        <li><strong>Right to Lodge a Complaint (Art. 77 GDPR):</strong> If you are in the EEA or UK and believe your data protection rights have been infringed, you have the right to lodge a complaint with your local Data Protection Supervisory Authority (or the <a href="https://ico.org.uk/" target="_blank" rel="noopener">UK Information Commissioner's Office (ICO)</a>).</li>
+      </ul>
     </div>
 
     <div class="section-card" id="s9">

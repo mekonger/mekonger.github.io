@@ -25,20 +25,20 @@
     <section class="hero">
       <span class="eyebrow">Support &amp; Knowledge Base</span>
       <h1>How Can We Help?</h1>
-      <p class="lead">Step-by-step guides, cryptographic verification details, iCloud backup recovery, and billing answers for Tenant Move-In Inspector.</p>
+      <p class="lead">Step-by-step guides, cryptographic verification details, cloud backup recovery (iCloud &amp; Google Drive), and billing answers for Tenant Move-In Inspector.</p>
     </section>
 
     <div class="controls">
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="faq-search" type="search" placeholder="Search questions (e.g. iCloud, SHA-256, sealed PDF, Gmail, restore)..." aria-label="Search FAQ" />
+        <input id="faq-search" type="search" placeholder="Search questions (e.g. iCloud, Google Drive, SHA-256, sealed PDF, Gmail, restore)..." aria-label="Search FAQ" />
       </div>
       <div class="filter-pills" id="filter-pills">
         <button class="pill-btn active" data-cat="all">All</button>
         <button class="pill-btn" data-cat="start">Getting Started</button>
         <button class="pill-btn" data-cat="camera">Camera &amp; SHA-256</button>
         <button class="pill-btn" data-cat="pdf">PDF &amp; Sealing</button>
-        <button class="pill-btn" data-cat="icloud">iCloud Sync</button>
+        <button class="pill-btn" data-cat="icloud">Cloud Sync</button>
         <button class="pill-btn" data-cat="alteration">Alterations</button>
         <button class="pill-btn" data-cat="billing">Billing</button>
       </div>
@@ -118,8 +118,8 @@
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="faq-body">
-          <p>The app works 100% offline. When no network is available, the camera automatically switches to <strong>Offline Monotonic Clock Fallback</strong> using the device's hardware continuous uptime (<code>mach_continuous_time</code>).</p>
-          <p>As soon as your iPhone reconnects to the internet (without rebooting), the app reconciles the offline captures against an authoritative NTP server and updates the status flag to <code>TIMESTAMP_RECONCILED_MONOTONIC</code>.</p>
+          <p>The app works 100% offline. When no network is available, the camera automatically switches to <strong>Offline Monotonic Clock Fallback</strong> using your device's hardware continuous uptime (<code>mach_continuous_time</code> on iOS; <code>elapsedRealtime</code> on Android).</p>
+          <p>As soon as your phone reconnects to the internet (without rebooting), the app reconciles the offline captures against an authoritative NTP server and updates the status flag to <code>TIMESTAMP_RECONCILED_MONOTONIC</code>.</p>
         </div>
       </details>
 
@@ -163,10 +163,10 @@
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="faq-body">
-          <p>Apple only allows direct in-app email composition when an account is signed into Apple's built-in <strong>Mail</strong> app. If you use Gmail or Outlook without Apple Mail configured:</p>
+          <p>On iOS, Apple only allows direct in-app email composition when an account is signed into Apple's built-in <strong>Mail</strong> app. On Android or when Apple Mail isn't configured, the app opens your device's native Share Sheet:</p>
           <ul>
             <li>The app automatically <strong>copies the landlord's email address to your clipboard</strong>.</li>
-            <li>It opens the native iOS Share Sheet with the <strong>PDF attached</strong> and the <strong>Subject &amp; Legal Email Template pre-filled</strong>.</li>
+            <li>It opens the native Share Sheet with the <strong>PDF attached</strong> and the <strong>Subject &amp; Legal Email Template pre-filled</strong>.</li>
             <li>Simply pick Gmail or Outlook, paste the landlord's email into <strong>To:</strong>, and tap Send.</li>
           </ul>
         </div>
@@ -175,14 +175,14 @@
       <!-- Q8 -->
       <details class="faq-item" data-cat="icloud">
         <summary>
-          <span class="faq-q-left"><span class="faq-tag">iCloud Sync</span>How do I back up and restore inspections if I delete the app or change phones?</span>
+          <span class="faq-q-left"><span class="faq-tag">Cloud Sync</span>How do I back up and restore inspections if I delete the app or change phones?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="faq-body">
-          <p>Your inspections, original watermarked JPEGs, signature strokes, and sealed PDFs are backed up bit-for-bit inside your own private <strong>iCloud Drive</strong> container (<code>iCloud.com.tenantinspector.app</code>).</p>
+          <p>Your inspections, original watermarked JPEGs, signature strokes, and sealed PDFs are backed up bit-for-bit inside your own private cloud storage: <strong>iCloud Drive</strong> (<code>iCloud.com.tenantinspector.app</code>) on iOS, or your hidden <strong>Google Drive App Data folder (<code>appDataFolder</code>)</strong> on Android.</p>
           <ol>
-            <li>Ensure you are signed into the same Apple ID and <strong>iCloud Drive</strong> is enabled in iOS <em>Settings &gt; [Your Name] &gt; iCloud</em>.</li>
-            <li>After reinstalling, open the app and tap <strong>Restore iCloud</strong> under <em>Saved Inspections</em>.</li>
+            <li><strong>iOS:</strong> Ensure you are signed into the same Apple ID with <strong>iCloud Drive</strong> enabled in <em>Settings &gt; [Your Name] &gt; iCloud</em>, then tap <strong>Restore iCloud</strong> under <em>Saved Inspections</em>.</li>
+            <li><strong>Android:</strong> Sign in with the same Google Account in the <strong>Cloud Backup</strong> section and tap <strong>Restore Backup</strong>.</li>
             <li>The app downloads every original file without re-compression and verifies every photo against its stored <code>SHA-256</code> checksum.</li>
           </ol>
         </div>
@@ -195,7 +195,7 @@
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="faq-body">
-          <p>On the <strong>PDF Preview &amp; Sign-Off</strong> screen, tap <strong>Verify SHA-256</strong> inside the <em>Private iCloud Evidence Vault</em> card. The app reads every original photo file on disk, recomputes its SHA-256 hash, and confirms that all files match their original capture checksums with zero tampering.</p>
+          <p>On the <strong>PDF Preview &amp; Sign-Off</strong> screen, tap <strong>Verify SHA-256</strong> inside the <em>Private Evidence Vault</em> card. The app reads every original photo file on disk, recomputes its SHA-256 hash, and confirms that all files match their original capture checksums with zero tampering.</p>
         </div>
       </details>
 
@@ -224,8 +224,8 @@
         </summary>
         <div class="faq-body">
           <ul>
-            <li><strong>Lifetime Deposit Protection (One-Time Purchase):</strong> Pay once to permanently unlock un-watermarked legal PDF exports, alteration consent PDFs, iCloud evidence backup, and unlimited properties.</li>
-            <li><strong>Monthly Protection (Auto-Renewable Subscription):</strong> Lower monthly cost while active; includes all the same features and can be cancelled anytime in iOS <em>Settings &gt; Apple ID &gt; Subscriptions</em>.</li>
+            <li><strong>Lifetime Deposit Protection (One-Time Purchase):</strong> Pay once to permanently unlock un-watermarked legal PDF exports, alteration consent PDFs, cloud evidence backup, and unlimited properties.</li>
+            <li><strong>Monthly Protection (Auto-Renewable Subscription):</strong> Lower monthly cost while active; includes all the same features and can be cancelled anytime in iOS <em>Settings &gt; Apple ID &gt; Subscriptions</em> or <em>Google Play Store &gt; Payments &amp; subscriptions &gt; Subscriptions</em>.</li>
           </ul>
         </div>
       </details>
@@ -237,8 +237,8 @@
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="faq-body">
-          <p><strong>Restore Purchase:</strong> Open the upgrade screen and tap <strong>Restore Purchases</strong> while signed into the same Apple ID.</p>
-          <p><strong>Refunds:</strong> All payments are processed directly by Apple. To request a refund, visit <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a> and sign in with your Apple ID.</p>
+          <p><strong>Restore Purchase:</strong> Open the upgrade screen and tap <strong>Restore Purchases</strong> while signed into the same Apple ID (iOS) or Google Account (Android).</p>
+          <p><strong>Refunds:</strong> On iOS, payments are processed by Apple — request a refund at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>. On Android, payments are processed by Google Play — manage refunds at <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play Help</a>.</p>
         </div>
       </details>
 
@@ -247,7 +247,7 @@
     <div class="contact-banner">
       <div>
         <h2 style="font-size:1.2rem; margin-bottom:4px;">Still need help?</h2>
-        <p style="color:var(--text-muted); font-size:0.93rem;">Send us your device model, iOS version, and a brief description. We typically reply within 24 hours.</p>
+        <p style="color:var(--text-muted); font-size:0.93rem;">Send us your device model, OS version (iOS or Android), and a brief description. We typically reply within 24 hours.</p>
       </div>
       <a class="btn-primary" href="mailto:m3kong.dev@gmail.com?subject=Support%20Request%20-%20Tenant%20Move-In%20Inspector">Email m3kong.dev@gmail.com</a>
     </div>
