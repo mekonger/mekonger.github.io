@@ -64,8 +64,8 @@
         </thead>
         <tbody>
           <tr><td>Property &amp; Party Info</td><td>Property address, handover date, tenant/landlord names &amp; emails</td><td>Populate PDF condition reports &amp; email drafts (On-device + Optional Private Cloud)</td></tr>
-          <tr><td>Inspection Records</td><td>Room ratings, defect notes, utility meter readings, alteration requests</td><td>Generate move-in &amp; modification evidence reports (On-device + Optional Private Cloud)</td></tr>
-          <tr><td>Photographs &amp; Signatures</td><td>Watermarked JPEGs, SHA-256 checksums, drawn signature PNG/strokes</td><td>Embed verifiable visual evidence into PDFs (On-device + Optional Private Cloud)</td></tr>
+          <tr><td>Inspection Records</td><td>Room ratings, defect notes, utility meter readings, alteration requests</td><td>Generate move-in &amp; modification reports (On-device + Optional Private Cloud)</td></tr>
+          <tr><td>Photographs &amp; Signatures</td><td>Watermarked JPEGs, SHA-256 checksums, drawn signature PNG/strokes</td><td>Include photos, checksums &amp; signatures in PDFs (On-device + Optional Private Cloud)</td></tr>
           <tr><td>Technical Diagnostics</td><td>System boot uptime &amp; file timestamps</td><td>Offline monotonic clock fallback &amp; NTP timestamp reconciliation (On-device only)</td></tr>
         </tbody>
       </table>
@@ -82,8 +82,8 @@
       <h2>4. Device Permissions (iOS &amp; Android)</h2>
       <ul>
         <li><strong>Camera (<code>NSCameraUsageDescription</code> / Android <code>CAMERA</code>):</strong> Requested solely to capture move-in, utility meter, and alteration photographs.</li>
-        <li><strong>Location While In Use (<code>NSLocationWhenInUseUsageDescription</code> / Android <code>ACCESS_FINE_LOCATION</code> &amp; <code>ACCESS_COARSE_LOCATION</code> — Optional):</strong> If granted, approximate GPS coordinates are stamped onto evidence photos to corroborate property presence. No background location tracking is performed, and you may deny this permission and still use all core features.</li>
-        <li><strong>Photo Library / Media Picker (<code>NSPhotoLibraryAddUsageDescription</code> / Android Photo Picker — Optional):</strong> Used only when you explicitly choose to import an existing image for an alteration request or save a copy of evidence.</li>
+        <li><strong>Location While In Use (<code>NSLocationWhenInUseUsageDescription</code> / Android <code>ACCESS_FINE_LOCATION</code> &amp; <code>ACCESS_COARSE_LOCATION</code> — Optional):</strong> If granted, approximate GPS coordinates are stamped onto inspection photos. No background location tracking is performed, and you may deny this permission and still use all core features.</li>
+        <li><strong>Photo Library / Media Picker (<code>NSPhotoLibraryAddUsageDescription</code> / Android Photo Picker — Optional):</strong> Used only when you explicitly choose to import an existing image for an alteration request or save a copy of a photo.</li>
       </ul>
     </div>
 
