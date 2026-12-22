@@ -25,7 +25,7 @@
     <section class="hero">
       <span class="eyebrow">Support &amp; Knowledge Base</span>
       <h1>How Can We Help?</h1>
-      <p class="lead">Step-by-step guides, cryptographic verification details, cloud backup recovery (iCloud &amp; Google Drive), and billing answers for Tenant Move-In Inspector.</p>
+      <p class="lead">Step-by-step guides, SHA-256 checksum details, cloud backup recovery (iCloud &amp; Google Drive), and billing answers for Tenant Move-In Inspector.</p>
     </section>
 
     <div class="controls">
@@ -58,7 +58,7 @@
               <p>No account creation or login is required. Everything starts directly on your device:</p>
               <ol>
                 <li>Enter the <strong>Property Address</strong> and select your <strong>Lease Handover Date</strong>.</li>
-                <li>Enter your <strong>Full Legal Name</strong> and <strong>Email Address</strong> (used to CC you on the official PDF delivery email).</li>
+                <li>Enter your <strong>Full Legal Name</strong> and <strong>Email Address</strong> (used to CC you on the PDF delivery email).</li>
                 <li>Optionally add your <strong>Landlord / Letting Agent Name &amp; Email</strong> now, or add it later before sending the final PDF.</li>
                 <li>Tap <strong>Start Move-In Inspection</strong> to generate standardized US/UK rooms and utility meters.</li>
               </ol>
@@ -81,7 +81,7 @@
               <ul>
                 <li>Tap a condition chip: <strong>Good</strong>, <strong>Minor Wear</strong>, <strong>Damaged</strong>, <strong>Dirty</strong>, or <strong>Missing</strong>.</li>
                 <li>Add concise pre-existing defect notes (e.g., <em>"Light scuff near radiator"</em>).</li>
-                <li>Tap <strong>Photo</strong> to attach up to <strong>5 forensic photos per item</strong> (up to <strong>80 photos per property</strong>).</li>
+                <li>Tap <strong>Photo</strong> to attach up to <strong>5 photos per item</strong> (up to <strong>80 photos per property</strong>).</li>
                 <li>Tap any attached photo thumbnail anytime to inspect the full-resolution image, timestamp, and <code>SHA-256</code> hash.</li>
               </ul>
             </div>
@@ -93,20 +93,20 @@
       <!-- Q3 -->
       <details class="faq-item" data-cat="camera">
         <summary>
-          <span class="faq-q-left"><span class="faq-tag">Camera &amp; SHA-256</span>How does the tamper-proof watermark and SHA-256 hash protect my evidence?</span>
+          <span class="faq-q-left"><span class="faq-tag">Camera &amp; SHA-256</span>What do the photo watermark and SHA-256 checksum do?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="faq-body">
           <div class="faq-split">
             <div>
-              <p>Every photo captured inside the app passes through an on-device forensic pipeline:</p>
+              <p>Every photo captured inside the app passes through on-device processing:</p>
               <ul>
-                <li><strong>Indelible Pixel Watermark:</strong> The property address, room, item name, UTC + local timestamp, and optional GPS coordinates are burned directly into the JPEG pixels.</li>
-                <li><strong>Cryptographic SHA-256 Checksum:</strong> A unique 64-character SHA-256 fingerprint of the final JPEG bytes is computed and embedded in both the database and the PDF manifest.</li>
-                <li><strong>Tamper Detection:</strong> If even a single byte of the photo is altered later, the SHA-256 checksum will no longer match.</li>
+                <li><strong>Pixel Watermark:</strong> The property address, room, item name, UTC + local timestamp, and optional GPS coordinates are burned directly into the JPEG pixels.</li>
+                <li><strong>SHA-256 Checksum:</strong> A unique 64-character SHA-256 fingerprint of the final JPEG bytes is computed and embedded in both the database and the PDF manifest.</li>
+                <li><strong>Change Check:</strong> If the photo file is changed later, its SHA-256 checksum will no longer match the recorded one.</li>
               </ul>
             </div>
-            <img class="faq-shot" src="/move-in-inspector/assets/screen_03_camera.jpg" alt="Forensic Evidence Camera" loading="lazy" />
+            <img class="faq-shot" src="/move-in-inspector/assets/screen_03_camera.jpg" alt="Photo Camera Screen" loading="lazy" />
           </div>
         </div>
       </details>
@@ -126,7 +126,7 @@
       <!-- Q5 -->
       <details class="faq-item" data-cat="pdf">
         <summary>
-          <span class="faq-q-left"><span class="faq-tag">PDF &amp; Sealing</span>How do I sign, seal, and send the official PDF report?</span>
+          <span class="faq-q-left"><span class="faq-tag">PDF &amp; Sealing</span>How do I sign, seal, and send the PDF report?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="faq-body">
@@ -135,9 +135,10 @@
               <ol>
                 <li>Tap <strong>Review PDF &amp; Sign Off</strong> at the bottom of the checklist.</li>
                 <li>Sign in the <strong>Tenant Digital Signature</strong> box using your finger or Apple Pencil. Use <strong>Undo</strong> or <strong>Clear</strong> if you want to re-sign.</li>
-                <li>Enter your landlord's email and tap <strong>Send Official Legal PDF to Landlord</strong> (or <strong>Seal &amp; Lock Report</strong>).</li>
+                <li>Enter your landlord's email and tap <strong>Send Full PDF to Landlord</strong> (or <strong>Seal &amp; Lock Report</strong>).</li>
                 <li>The app seals the PDF permanently (no re-rendering on future opens) and preserves your exact signature strokes and SHA-256 digest.</li>
               </ol>
+              <p>The report politely asks your landlord to reply with any corrections within 7 days. It is not legal advice and does not guarantee any deposit outcome.</p>
             </div>
             <img class="faq-shot" src="/move-in-inspector/assets/screen_04_pdf.jpg" alt="PDF Preview & Sign-Off Screen" loading="lazy" />
           </div>
@@ -151,7 +152,7 @@
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="faq-body">
-          <p>Once a report is sealed or sent to your landlord, it is locked to guarantee that reopening the app months later loads the <strong>exact same PDF bytes and SHA-256 hash</strong> that you originally sent.</p>
+          <p>Once a report is sealed or sent to your landlord, it is locked so that reopening the app months later loads the <strong>exact same PDF bytes and SHA-256 hash</strong> that you originally sent.</p>
           <p>If you tap <strong>Edit</strong> and confirm the warning, the app increments the revision number (e.g., <code>v1 → v2</code>) and unlocks editing. Note that any previously emailed PDF will have a different SHA-256 from the new revision, so you should resend the new revision to your landlord.</p>
         </div>
       </details>
@@ -166,7 +167,7 @@
           <p>On iOS, Apple only allows direct in-app email composition when an account is signed into Apple's built-in <strong>Mail</strong> app. On Android or when Apple Mail isn't configured, the app opens your device's native Share Sheet:</p>
           <ul>
             <li>The app automatically <strong>copies the landlord's email address to your clipboard</strong>.</li>
-            <li>It opens the native Share Sheet with the <strong>PDF attached</strong> and the <strong>Subject &amp; Legal Email Template pre-filled</strong>.</li>
+            <li>It opens the native Share Sheet with the <strong>PDF attached</strong> and the <strong>subject and email message pre-filled</strong>.</li>
             <li>Simply pick Gmail or Outlook, paste the landlord's email into <strong>To:</strong>, and tap Send.</li>
           </ul>
         </div>
@@ -195,7 +196,7 @@
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="faq-body">
-          <p>On the <strong>PDF Preview &amp; Sign-Off</strong> screen, tap <strong>Verify SHA-256</strong> inside the <em>Private Evidence Vault</em> card. The app reads every original photo file on disk, recomputes its SHA-256 hash, and confirms that all files match their original capture checksums with zero tampering.</p>
+          <p>On the <strong>PDF Preview &amp; Sign-Off</strong> screen, tap <strong>Verify SHA-256</strong> inside the <em>Private Evidence Vault</em> card. The app reads every original photo file on disk, recomputes its SHA-256 hash, and shows whether each file still matches its original capture checksum.</p>
         </div>
       </details>
 
@@ -211,7 +212,7 @@
             <li>Open your property and tap the <strong>Wrench &amp; Screwdriver</strong> icon in the top-right toolbar.</li>
             <li>Tap <strong>+ New Request</strong>, choose the category and room, describe the work, and select your <strong>Reinstatement Policy</strong> (restore to original vs. keep improvement).</li>
             <li>Capture <strong>Before Photos</strong> (stamped with SHA-256), sign, and send the formal <em>Alteration &amp; Consent Request PDF</em> to your landlord.</li>
-            <li>Once your landlord replies in writing, update the status to <strong>Approved</strong> with their approval note for move-out protection.</li>
+            <li>Once your landlord replies in writing, update the status to <strong>Approved</strong> with their approval note, so you have it on file at move-out.</li>
           </ol>
         </div>
       </details>
@@ -224,7 +225,7 @@
         </summary>
         <div class="faq-body">
           <ul>
-            <li><strong>Lifetime Deposit Protection (One-Time Purchase):</strong> Pay once to permanently unlock un-watermarked legal PDF exports, alteration consent PDFs, cloud evidence backup, and unlimited properties.</li>
+            <li><strong>Lifetime Deposit Protection (One-Time Purchase):</strong> Pay once to permanently unlock un-watermarked PDF exports, alteration consent PDFs, cloud photo backup, and unlimited properties.</li>
             <li><strong>Monthly Protection (Auto-Renewable Subscription):</strong> Lower monthly cost while active; includes all the same features and can be cancelled anytime in iOS <em>Settings &gt; Apple ID &gt; Subscriptions</em> or <em>Google Play Store &gt; Payments &amp; subscriptions &gt; Subscriptions</em>.</li>
           </ul>
         </div>
